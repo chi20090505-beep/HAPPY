@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>SDGs 性別平權 - 第二關</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Microsoft JhengHei", sans-serif;
+      background: url("4529016_stock-vector-back-to-school-building.jpg") no-repeat center center fixed;
+      background-size: cover;
+    }
+    header {
+      padding: 10px 20px;
+      background: rgba(255,255,255,0.7);
+      font-weight: bold;
+    }
+    #scene {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 50px;
+    }
+    .character {
+      width: 150px;
+      height: 200px;
+      background: lightblue;
+      border: 3px solid #444;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    #quizBox, #resultBox {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+      display: none;
+      max-width: 400px;
+    }
+    button {
+      margin-top: 10px;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 8px;
+      background: #4caf50;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #45a049;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    第二關：情境判斷題
+  </header>
+
+  <div id="scene">
+    <div class="character" data-id="0">學生A</div>
+    <div class="character" data-id="1">老師</div>
+    <div class="character" data-id="2">同學B</div>
+  </div>
+
+  <!-- 題目框 -->
+  <div id="quizBox">
+    <div id="question"></div>
+    <div id="options"></div>
+  </div>
+
+  <!-- 結果框 -->
+  <div id="resultBox"></div>
+
+  <script>
+    const questions = [
+      {q:"學生A數學很好，但有人說「女生數學一定差」，這樣的說法是？", options:["正確","刻板印象"], answer:1},
+      {q:"老師在課堂上說：男生和女生都可以參加科學比賽，這樣的做法是？", options:["符合性別平權","不公平"], answer:0},
+      {q:"同學B笑另一位男生哭，說：『男生不可以哭』。這樣的說法正確嗎？", options:["正確","錯誤"], answer:1}
+    ];
+
+    let answered = new Set();
+
+    const chars = document.querySelectorAll(".character");
+    const quizBox = document.getElementById("quizBox");
+    const questionDiv = document.getElementById("question");
+    const optionsDiv = document.getElementById("options");
+    const resultBox = document.getElementById("resultBox");
+
+    chars.forEach(c => {
+      c.addEventListener("click", () => {
+        let id = c.getAttribute("data-id");
+        if(answered.has(id)) return;
+        showQuestion(id);
+        answered.add(id);
+      });
+    });
+
+    function showQuestion(id){
+      let q = questions[id];
+      questionDiv.textContent = q.q;
+      optionsDiv.innerHTML = "";
+      q.options.forEach((opt,i)=>{
+        let btn = document.createElement("button");
+        btn.textContent = opt;
+        btn.onclick = ()=>{
+          if(i === q.answer){
+            quizBox.style.display = "none";
+            if(answered.size === questions.length){
+              showResult(true);
+            }
+          }else{
+            quizBox.style.display = "none";
+            showResult(false);
+          }
+        };
+        optionsDiv.appendChild(btn);
+      });
+      quizBox.style.display = "block";
+    }
+
+    function showResult(pass){
+      resultBox.style.display = "block";
+      if(pass){
+        resultBox.innerHTML = `<h3>恭喜通關！</h3>
+          <p>你完成了所有情境題！</p>
+          <button onclick="location.href='index.html'">回到第一關</button>`;
+      }else{
+        resultBox.innerHTML = `<h3>答錯了！</h3>
+          <p>請重新挑戰本關。</p>
+          <button onclick="location.reload()">重新挑戰</button>`;
+      }
+    }
+  </script>
+</body>
+</html>

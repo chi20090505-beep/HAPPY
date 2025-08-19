@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>SDGs 性別平權</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Microsoft JhengHei", sans-serif;
+      background: url("images.jpg") no-repeat center center fixed;
+      background-size: cover;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+      background: rgba(255,255,255,0.7);
+      font-weight: bold;
+    }
+    #village {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 20px;
+      gap: 20px;
+    }
+    .house {
+      width: 100px;
+      height: 100px;
+      background: url("Colorful_Balloons_logo.jpg") no-repeat center;
+      background-size: contain;
+      cursor: pointer;
+    }
+    #quizBox, #resultBox {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+      display: none;
+      max-width: 400px;
+    }
+    button {
+      margin-top: 10px;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 8px;
+      background: #4caf50;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #45a049;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>SDGs 性別平權</div>
+    <div>答對題數：<span id="score">0</span></div>
+  </header>
+
+  <div id="village">
+    <!-- 10 間小屋 -->
+    <div class="house"></div>
+    <div class="house"></div>
+    <div class="house"></div>
+    <div class="house"></div>
+    <div class="house"></div>
+    <div class="house"></div>
+    <div class="house"></div>
+    <div class="house"></div>
+    <div class="house"></div>
+    <div class="house"></div>
+  </div>
+
+  <!-- 題目框 -->
+  <div id="quizBox">
+    <div id="question"></div>
+    <div id="options"></div>
+  </div>
+
+  <!-- 結果框 -->
+  <div id="resultBox"></div>
+
+  <script>
+    const questions = [
+      {q: "聯合國永續發展目標第5項是什麼？", options:["終結貧窮","性別平等","環境保護","經濟成長"], answer:1},
+      {q: "哪一個行為符合性別平權？", options:["僅讓男生參加科學比賽","女生不能當領導者","男性與女性享有同工同酬","僅男性可受教育"], answer:2},
+      {q: "性別平權的核心精神是？", options:["人人享有平等機會","男性優於女性","女性優於男性","只重視工作權"], answer:0},
+      {q: "以下何者屬於性別刻板印象？", options:["女生應該當護士","男生不能哭","女生不適合當工程師","以上皆是"], answer:3},
+      {q: "推動性別平等的目的是？", options:["限制女性發展","鼓勵歧視","保障每個人的權利","只有男性受益"], answer:2},
+      {q: "在職場上推動性別平權的方式是？", options:["給予男女同工不同酬","禁止女性升遷","建立彈性工作制度","只雇用男性"], answer:2},
+      {q: "「女生數學一定比較差」是什麼？", options:["事實","刻板印象","鼓勵","公平對待"], answer:1},
+      {q: "性別平權能帶來什麼好處？", options:["提升社會整體發展","增加不平等","限制教育機會","縮小就業選擇"], answer:0},
+      {q: "誰應該推動性別平權？", options:["政府","學校","個人","以上皆是"], answer:3},
+      {q: "下列何者不符合性別平權？", options:["男性陪產假","女性有教育權","僅男性能投票","男女享有工作平等"], answer:2}
+    ];
+
+    let usedHouses = new Set();
+    let score = 0;
+
+    const houses = document.querySelectorAll(".house");
+    const quizBox = document.getElementById("quizBox");
+    const questionDiv = document.getElementById("question");
+    const optionsDiv = document.getElementById("options");
+    const scoreSpan = document.getElementById("score");
+    const resultBox = document.getElementById("resultBox");
+
+    houses.forEach((house, index) => {
+      house.addEventListener("click", () => {
+        if (usedHouses.has(index)) return;
+        usedHouses.add(index);
+        showQuestion(index);
+      });
+    });
+
+    function showQuestion(index) {
+      let q = questions[index];
+      questionDiv.textContent = q.q;
+      optionsDiv.innerHTML = "";
+      q.options.forEach((opt,i) => {
+        let btn = document.createElement("button");
+        btn.textContent = opt;
+        btn.onclick = () => {
+          if (i === q.answer) {
+            score++;
+            scoreSpan.textContent = score;
+          }
+          quizBox.style.display = "none";
+          if (usedHouses.size === questions.length) {
+            showResult();
+          }
+        };
+        optionsDiv.appendChild(btn);
+      });
+      quizBox.style.display = "block";
+    }
+
+    function showResult() {
+      resultBox.style.display = "block";
+      if (score >= 8) {
+        resultBox.innerHTML = `<h3>恭喜！你答對了 ${score} 題</h3>
+          <p>你已經可以前往下一關！</p>
+          <button onclick="location.href='game2.html'">前往下一關</button>`;
+      } else {
+        resultBox.innerHTML = `<h3>你答對了 ${score} 題</h3>
+          <p>未滿 8 題，請重新挑戰！</p>
+          <button onclick="location.reload()">重新挑戰</button>`;
+      }
+    }
+  </script>
+</body>
+</html>
